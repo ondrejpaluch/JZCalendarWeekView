@@ -180,6 +180,20 @@ JZCalendar.provider = CustomCalendarProvider()
 ```
 
 
+### Dark Mode & Custom Colors
+
+On iOS 13+ the week view supports Dark Mode out of the box: all default colors are dynamic and switch automatically with the system appearance.
+
+You can override any color in `JZWeekViewColors` (set them **before** the week view is created, e.g. in `AppDelegate`):
+
+```swift
+JZWeekViewColors.background = .systemGroupedBackground
+JZWeekViewColors.gridLine = .separator
+JZWeekViewColors.today = JZWeekViewColors.dynamic(light: .systemBlue, dark: .systemTeal)
+```
+
+Available colors: `background`, `columnHeaderWeekday`, `columnHeaderDay`, `allDayHeader`, `rowHeaderTime`, `gridLine`, `longPressTime`, `today`, `appleCalendarRed`. Your own event cells are not affected, so use dynamic colors (e.g. `.label`, `.secondarySystemBackground` or asset catalog colors) there as well.
+
 ## Requirements
 
 - iOS 9.0+

@@ -53,7 +53,7 @@ open class JZColumnHeader: UICollectionReusableView {
             lblWeekday.textColor = JZWeekViewColors.today
         } else {
             lblDay.textColor = JZWeekViewColors.columnHeaderDay
-            lblWeekday.textColor = JZWeekViewColors.columnHeaderDay
+            lblWeekday.textColor = JZWeekViewColors.columnHeaderWeekday
         }
     }
 

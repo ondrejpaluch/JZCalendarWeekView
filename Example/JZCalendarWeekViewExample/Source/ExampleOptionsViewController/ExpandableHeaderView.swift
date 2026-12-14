@@ -7,6 +7,7 @@
 //
 
 import UIKit
+import JZCalendarWeekView
 
 protocol ExpandableHeaderViewDelegate: class {
     func toggleSection(section: Int)
@@ -30,7 +31,7 @@ class ExpandableHeaderView: UITableViewHeaderFooterView {
     }
 
     func setupBasic() {
-        self.contentView.backgroundColor = .white
+        self.contentView.backgroundColor = JZWeekViewColors.background
         self.addGestureRecognizer(UITapGestureRecognizer(target: self, action: #selector(headerViewTapped)))
     }
 
@@ -50,7 +51,7 @@ class ExpandableHeaderView: UITableViewHeaderFooterView {
                        animations: { self.contentView.backgroundColor = UIColor.lightGray.withAlphaComponent(0.5) },
                        completion: {_ in
                         UIView.animate(withDuration: 0.2) {
-                            self.contentView.backgroundColor = .white
+                            self.contentView.backgroundColor = JZWeekViewColors.background
                         }
         })
     }

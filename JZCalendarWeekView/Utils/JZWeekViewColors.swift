@@ -8,17 +8,50 @@
 
 import UIKit
 
-/// cannot change for now, will implement theme in the future
-class JZWeekViewColors {
+/// Colors used by the week view.
+///
+/// All default colors are dynamic: on iOS 13+ they automatically switch between
+/// a light and a dark variant according to the current `userInterfaceStyle`.
+/// On iOS 12 and earlier the light variant is always used.
+///
+/// You can override any color (e.g. to match your app's theme) **before** the
+/// week view is created, for example in `application(_:didFinishLaunchingWithOptions:)`:
+///
+///     JZWeekViewColors.background = .systemGroupedBackground
+///     JZWeekViewColors.today = JZWeekViewColors.dynamic(light: .systemBlue, dark: .systemTeal)
+///
+/// To support Dark Mode with a custom color, pass a dynamic color
+/// (e.g. one created with `JZWeekViewColors.dynamic(light:dark:)` or from an asset catalog).
+public enum JZWeekViewColors {
 
-    class var columnHeaderWeekday: UIColor { return UIColor(hex: 0x757575) }
-    class var columnHeaderDay: UIColor { return UIColor(hex: 0x757575) }
-    class var allDayHeader: UIColor { return UIColor(hex: 0x757575) }
-    class var rowHeaderTime: UIColor { return UIColor(hex: 0x999999) }
-    class var gridLine: UIColor { return UIColor.lightGray }
+    /// Background of the collection view and of all header backgrounds (column, row, corner, all-day)
+    public static var background: UIColor = {
+        if #available(iOS 13.0, *) { return .systemBackground }
+        return .white
+    }()
 
-    class var today: UIColor { return UIColor(hex: 0x0089FF) }
-    class var appleCalendarRed: UIColor { return UIColor(hex: 0xFC3D39) }
+    public static var columnHeaderWeekday: UIColor = dynamic(light: UIColor(hex: 0x757575), dark: UIColor(hex: 0xAEAEB2))
+    public static var columnHeaderDay: UIColor = dynamic(light: UIColor(hex: 0x757575), dark: UIColor(hex: 0xAEAEB2))
+    public static var allDayHeader: UIColor = dynamic(light: UIColor(hex: 0x757575), dark: UIColor(hex: 0xAEAEB2))
+    public static var rowHeaderTime: UIColor = dynamic(light: UIColor(hex: 0x999999), dark: UIColor(hex: 0x8E8E93))
+    public static var gridLine: UIColor = dynamic(light: .lightGray, dark: UIColor(hex: 0x38383A))
+
+    /// Text color of the time label shown while long pressing/moving an event
+    public static var longPressTime: UIColor = dynamic(light: .gray, dark: UIColor(hex: 0x98989D))
+
+    public static var today: UIColor = dynamic(light: UIColor(hex: 0x0089FF), dark: UIColor(hex: 0x0A84FF))
+    public static var appleCalendarRed: UIColor = dynamic(light: UIColor(hex: 0xFC3D39), dark: UIColor(hex: 0xFF453A))
+
+    /// Creates a color that resolves to `light` or `dark` depending on the current interface style (iOS 13+).
+    /// On earlier iOS versions `light` is returned.
+    public static func dynamic(light: UIColor, dark: UIColor) -> UIColor {
+        if #available(iOS 13.0, *) {
+            return UIColor { traitCollection in
+                traitCollection.userInterfaceStyle == .dark ? dark : light
+            }
+        }
+        return light
+    }
 }
 
 extension UIColor {
